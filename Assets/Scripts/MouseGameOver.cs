@@ -55,6 +55,7 @@ public class MouseGameOver : MonoBehaviour
     private void Update()
     {
         if (IsGameOver || mouseHealth == null) return;
+        if (ScoreManager.Instance != null && ScoreManager.Instance.HasWon) return;   // already won, ignore damage
 
         if (mouseHealth.currentHealth <= 0f)
             GameOver();
