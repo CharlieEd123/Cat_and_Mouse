@@ -22,6 +22,10 @@ public class ScoreManager : MonoBehaviour
     [Tooltip("A UI Panel with 'YOU WIN' text (and a Restart button if you like). Leave it switched OFF in the Hierarchy.")]
     [SerializeField] private GameObject winPanel;
 
+    [Tooltip("OPTIONAL. Sound played when you win.")]
+    [SerializeField] private AudioClip winSound;
+    [SerializeField, Range(0f, 1f)] private float winSoundVolume = 1f;
+
     [Tooltip("Scripts to switch off when you win (the mouse's Player Movement Input, Mouse Block, the CatAI...).")]
     [SerializeField] private MonoBehaviour[] disableOnWin;
 
@@ -73,6 +77,9 @@ public class ScoreManager : MonoBehaviour
         Debug.Log("YOU WIN");
 
         if (winPanel != null) winPanel.SetActive(true);
+
+        if (winSound != null && Camera.main != null)
+            AudioSource.PlayClipAtPoint(winSound, Camera.main.transform.position, winSoundVolume);
 
         foreach (MonoBehaviour script in disableOnWin)
             if (script != null) script.enabled = false;

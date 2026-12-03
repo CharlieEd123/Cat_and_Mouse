@@ -29,6 +29,10 @@ public class MouseGameOver : MonoBehaviour
     [Tooltip("Seconds the GAME OVER screen shows before restarting (when Wait For R Key is off).")]
     [SerializeField] private float restartDelay = 3f;
 
+    [Tooltip("OPTIONAL. Sound played when you lose.")]
+    [SerializeField] private AudioClip gameOverSound;
+    [SerializeField, Range(0f, 1f)] private float soundVolume = 1f;
+
     [Tooltip("Scripts to switch off on game over (the mouse's Controller, MouseBlock, the CatAI...).")]
     [SerializeField] private MonoBehaviour[] disableOnGameOver;
 
@@ -69,6 +73,9 @@ public class MouseGameOver : MonoBehaviour
         Debug.Log("GAME OVER");
 
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
+
+        if (gameOverSound != null && Camera.main != null)
+            AudioSource.PlayClipAtPoint(gameOverSound, Camera.main.transform.position, soundVolume);
 
         foreach (MonoBehaviour script in disableOnGameOver)
             if (script != null) script.enabled = false;

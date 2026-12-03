@@ -2361,6 +2361,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1479d6f9acb114066bcd77c0e819db8e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBarFeedback
+  shakeTarget: {fileID: 0}
+  fillImage: {fileID: 0}
+  hurtStrength: 20
+  hurtDuration: 0.45
+  hurtColor: {r: 1, g: 0.15, b: 0.15, a: 1}
+  blockedStrength: 6
+  blockedDuration: 0.2
+  blockedColor: {r: 1, g: 0.85, b: 0.2, a: 1}
 --- !u!43 &126255001
 Mesh:
   m_ObjectHideFlags: 0
@@ -8054,6 +8062,8 @@ MonoBehaviour:
   gameOverPanel: {fileID: 882586959}
   waitForRKey: 1
   restartDelay: 3
+  gameOverSound: {fileID: 8300000, guid: a6689ac600ee67941a0e61572a58ad5c, type: 3}
+  soundVolume: 1
   disableOnGameOver:
   - {fileID: 1571206991}
   - {fileID: 1571206994}
@@ -8073,6 +8083,8 @@ MonoBehaviour:
   scoreText: {fileID: 1442645883}
   prefix: ': '
   winPanel: {fileID: 36416818}
+  winSound: {fileID: 8300000, guid: b04f2d36ce174d54ab0c75fdc0694d2b, type: 3}
+  winSoundVolume: 1
   disableOnWin:
   - {fileID: 117493832}
   - {fileID: 1571206991}
